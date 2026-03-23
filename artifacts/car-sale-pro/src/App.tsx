@@ -10,6 +10,7 @@ import { CarsPage } from "@/pages/CarsPage";
 import { CarDetailPage } from "@/pages/CarDetailPage";
 import { AboutPage } from "@/pages/AboutPage";
 import { ContactPage } from "@/pages/ContactPage";
+import { AiChat } from "@/components/ai/AiChat";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -45,6 +46,7 @@ function App() {
               <Router />
             </main>
             <Footer />
+            <AiChat />
           </div>
         </WouterRouter>
         <Toaster />
