@@ -8,6 +8,8 @@ import { Footer } from "@/components/layout/Footer";
 import { HomePage } from "@/pages/HomePage";
 import { CarsPage } from "@/pages/CarsPage";
 import { CarDetailPage } from "@/pages/CarDetailPage";
+import { AboutPage } from "@/pages/AboutPage";
+import { ContactPage } from "@/pages/ContactPage";
 import NotFound from "@/pages/not-found";
 
 const queryClient = new QueryClient({
@@ -25,6 +27,8 @@ function Router() {
       <Route path="/" component={HomePage} />
       <Route path="/cars" component={CarsPage} />
       <Route path="/cars/:id" component={CarDetailPage} />
+      <Route path="/about" component={AboutPage} />
+      <Route path="/contact" component={ContactPage} />
       <Route component={NotFound} />
     </Switch>
   );
