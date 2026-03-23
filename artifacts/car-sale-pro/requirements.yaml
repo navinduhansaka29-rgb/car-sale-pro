@@ -1,0 +1,19 @@
+packages:
+  "framer-motion": "For premium page transitions and scroll animations"
+  "react-hook-form": "For robust inquiry and filtering forms"
+  "@hookform/resolvers": "Zod integration for form validation"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to merge tailwind classes safely"
+
+images:
+  - path: "artifacts/car-sale-pro/public/images/hero-dark.png"
+    description: "Sleek, dark, moody automotive garage environment with subtle neon red and cyan light leaks, highly polished reflective floor, no specific car visible, perfect for a hero background"
+    aspect_ratio: "16:9"
+  - path: "artifacts/car-sale-pro/public/images/logo.png"
+    description: "Premium, minimalist geometric logo mark for an automotive brand, sharp angles, metallic silver and crimson red on a transparent background"
+    aspect_ratio: "1:1"
+
+notes:
+  - Assuming API endpoints are correctly mapped in @workspace/api-client-react
+  - Defaulting to a dark mode aesthetic natively via CSS variables
+  - Using Unsplash images for placeholder car imagery if API returns empty or invalid URLs

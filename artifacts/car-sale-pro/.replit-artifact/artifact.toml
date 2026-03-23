@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Car Sale Pro"
+version = "1.0.0"
+id = "artifacts/car-sale-pro"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21473
+
+[services.development]
+run = "pnpm --filter @workspace/car-sale-pro run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/car-sale-pro", "run", "build" ]
+publicDir = "artifacts/car-sale-pro/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21473"
+BASE_PATH = "/"

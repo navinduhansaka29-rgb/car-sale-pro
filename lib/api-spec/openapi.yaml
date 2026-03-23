@@ -1,15 +1,18 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Car Sale Pro API specification
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: cars
+    description: Car listings operations
+  - name: inquiries
+    description: Customer inquiry operations
 paths:
   /healthz:
     get:
@@ -24,6 +27,105 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+  /cars:
+    get:
+      operationId: getCars
+      tags: [cars]
+      summary: Get all car listings
+      parameters:
+        - name: make
+          in: query
+          schema:
+            type: string
+        - name: minPrice
+          in: query
+          schema:
+            type: number
+        - name: maxPrice
+          in: query
+          schema:
+            type: number
+        - name: minYear
+          in: query
+          schema:
+            type: integer
+        - name: maxYear
+          in: query
+          schema:
+            type: integer
+        - name: condition
+          in: query
+          schema:
+            type: string
+            enum: [new, used, certified]
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of cars
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Car"
+    post:
+      operationId: createCar
+      tags: [cars]
+      summary: Create a new car listing
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateCarInput"
+      responses:
+        "201":
+          description: Car created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Car"
+  /cars/{id}:
+    get:
+      operationId: getCarById
+      tags: [cars]
+      summary: Get a car by ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Car details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Car"
+        "404":
+          description: Not found
+  /inquiries:
+    post:
+      operationId: createInquiry
+      tags: [inquiries]
+      summary: Submit a customer inquiry
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateInquiryInput"
+      responses:
+        "201":
+          description: Inquiry submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Inquiry"
 components:
   schemas:
     HealthStatus:
@@ -33,4 +135,138 @@ components:
           type: string
       required:
         - status
-
+    Car:
+      type: object
+      properties:
+        id:
+          type: integer
+        make:
+          type: string
+        model:
+          type: string
+        year:
+          type: integer
+        price:
+          type: number
+        mileage:
+          type: integer
+        condition:
+          type: string
+          enum: [new, used, certified]
+        color:
+          type: string
+        transmission:
+          type: string
+          enum: [automatic, manual]
+        fuelType:
+          type: string
+          enum: [gasoline, diesel, electric, hybrid]
+        description:
+          type: string
+        imageUrl:
+          type: string
+        featured:
+          type: boolean
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - make
+        - model
+        - year
+        - price
+        - mileage
+        - condition
+        - color
+        - transmission
+        - fuelType
+        - description
+        - imageUrl
+        - featured
+        - createdAt
+    CreateCarInput:
+      type: object
+      properties:
+        make:
+          type: string
+        model:
+          type: string
+        year:
+          type: integer
+        price:
+          type: number
+        mileage:
+          type: integer
+        condition:
+          type: string
+          enum: [new, used, certified]
+        color:
+          type: string
+        transmission:
+          type: string
+          enum: [automatic, manual]
+        fuelType:
+          type: string
+          enum: [gasoline, diesel, electric, hybrid]
+        description:
+          type: string
+        imageUrl:
+          type: string
+        featured:
+          type: boolean
+      required:
+        - make
+        - model
+        - year
+        - price
+        - mileage
+        - condition
+        - color
+        - transmission
+        - fuelType
+        - description
+        - imageUrl
+    CreateInquiryInput:
+      type: object
+      properties:
+        carId:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        message:
+          type: string
+      required:
+        - carId
+        - name
+        - email
+        - message
+    Inquiry:
+      type: object
+      properties:
+        id:
+          type: integer
+        carId:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        message:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - carId
+        - name
+        - email
+        - message
+        - createdAt
